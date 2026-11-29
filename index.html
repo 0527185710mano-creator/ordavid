@@ -13,9 +13,9 @@
 
     <style>
         :root {
-            --glass-bg: transparent;
-            --thick-border: none; 
-            --center-border: none; 
+            --glass-bg: rgba(255, 255, 255, 0.92);
+            --thick-border: 4px solid #70593e; 
+            --center-border: 5px solid #70593e; 
             --box-shadow-bold: 0 12px 35px rgba(0, 0, 0, 0.3), 0 0 15px rgba(112, 89, 62, 0.3); 
             --text-dark: #2d3748;
             --accent-gold: #8b7355;
@@ -28,8 +28,7 @@
             width: 100dvw;
             height: 100dvh;
             overflow: hidden;
-            background-color: transparent;
-            background: transparent;
+            background-color: #000;
         }
 
         /* 🔒 מסך נעילה עצמאי */
@@ -39,7 +38,7 @@
             left: 0 !important; 
             width: 100dvw !important; 
             height: 100dvh !important;
-            background: transparent !important; 
+            background: radial-gradient(circle, #1e1e30 0%, #0f0f1a 100%) !important; 
             display: flex !important;
             flex-direction: column !important; 
             justify-content: center !important; 
@@ -52,7 +51,7 @@
         }
 
         .view-lock-box {
-            background: transparent !important; 
+            background: rgba(30, 30, 48, 0.75) !important; 
             backdrop-filter: blur(20px) !important; 
             -webkit-backdrop-filter: blur(20px) !important;
             padding: 25px !important; 
@@ -66,7 +65,7 @@
         }
         .view-lock-box h2 { font-size: 1.6rem !important; color: #ffffff !important; margin: 0 0 8px 0 !important; font-weight: 800 !important; }
         .view-lock-box p { color: #a0aec0 !important; font-size: 0.95rem !important; margin: 0 0 15px 0 !important; }
-        .view-lock-box input { width: 100% !important; padding: 12px !important; border: 2px solid #4a5568 !important; background: transparent !important; color: white !important; border-radius: 10px !important; text-align: center !important; font-size: 1.3rem !important; box-sizing: border-box !important; outline: none !important; margin-bottom: 12px !important; }
+        .view-lock-box input { width: 100% !important; padding: 12px !important; border: 2px solid #4a5568 !important; background: rgba(255,255,255,0.05) !important; color: white !important; border-radius: 10px !important; text-align: center !important; font-size: 1.3rem !important; box-sizing: border-box !important; outline: none !important; margin-bottom: 12px !important; }
         .view-lock-box button { width: 100% !important; padding: 12px !important; background: linear-gradient(135deg, #3182ce 0%, #2b6cb0 100%) !important; color: white !important; border: none !important; border-radius: 10px !important; font-size: 1.1rem !important; font-weight: bold !important; cursor: pointer !important; }
 
         /* קונטיינר ראשי */
@@ -76,8 +75,8 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            /* ללא תמונת רקע – ניתן להוסיף רקע מותאם בהמשך */
-            background: transparent;
+            background: url('masah.png') no-repeat center center;
+            background-size: 100% 100%;
             color: var(--text-dark);
             font-family: 'Assistant', sans-serif;
             box-sizing: border-box;
@@ -114,7 +113,8 @@
             .shabbat-info-text { font-size: clamp(8px, 0.9vw, 13px) !important; }
             
             .sub-box-fixed { font-size: clamp(11px, 1.8vw, 22px) !important; height: 22% !important; padding: 1vh 1vw !important; }
-            .scroll-right-content, .scroll-left-content { font-size: clamp(11px, 1.8vw, 22px) !important; }
+            .scroll-right-content, .fade-left-content { font-size: clamp(11px, 1.8vw, 22px) !important; }
+            .fade-box-title { font-size: clamp(12px, 1.9vw, 24px) !important; }
             .ticker { font-size: clamp(14px, 2.8vw, 32px) !important; }
             
             .view-lock-box { max-width: 320px !important; padding: 20px !important; }
@@ -132,7 +132,7 @@
             display: flex; 
             flex-direction: column; 
             gap: 0.2vh; 
-            background: transparent; 
+            background: rgba(255, 255, 255, 0.94); 
             border: var(--thick-border);
             border-radius: 16px; 
             padding: 6px 8px; 
@@ -171,14 +171,16 @@
             position: relative; 
             overflow: hidden; 
             box-sizing: border-box; 
-            padding: 2vh 1.2vw;
+            padding: 1.5vh 1.2vw;
             box-shadow: var(--box-shadow-bold);
+            display: flex;
+            flex-direction: column;
         }
 
         .sub-box-fixed {
             height: 22vh; 
             min-height: 55px;
-            background: transparent; 
+            background: rgba(255, 249, 241, 0.96); 
             border: var(--thick-border);
             border-radius: 22px; 
             box-sizing: border-box; 
@@ -194,7 +196,7 @@
             font-weight: 700; 
             box-shadow: var(--box-shadow-bold); 
             overflow: hidden; 
-            border-bottom: none;
+            border-bottom: 6px solid #70593e;
             flex-shrink: 0;
         }
 
@@ -227,7 +229,7 @@
             color: #70593e;
             font-weight: 800; /* ExtraBold */
             margin-top: 4px;
-            background: transparent;
+            background: rgba(112, 89, 62, 0.1);
             padding: 2px 12px;
             border-radius: 10px;
         }
@@ -238,12 +240,64 @@
             font-weight: 800; /* ExtraBold */
         }
 
-        .scroll-right-content, .scroll-left-content { position: absolute; width: 100%; text-align: center; white-space: pre-line; font-size: clamp(11px, 1.4vw, 22px); font-weight: 600; color: #7a004b; transform: translate3d(0, 0, 0); backface-visibility: hidden; perspective: 1000px; will-change: transform; }
-        .scroll-right-content { animation: scrollUpRight 28s linear infinite; }
-        .scroll-left-content { animation: scrollUpLeft 24s linear infinite; }
+        .scroll-right-content { position: absolute; width: 100%; text-align: center; white-space: pre-line; font-size: clamp(11px, 1.4vw, 22px); font-weight: 600; color: #7a004b; transform: translate3d(0, 0, 0); backface-visibility: hidden; perspective: 1000px; will-change: transform; animation: scrollUpRight 28s linear infinite; }
 
-        @keyframes scrollUpRight { 0% { transform: translate3d(0, 45vh, 0); opacity: 0; } 5% { opacity: 1; } 95% { opacity: 1; } 100% { transform: translate3d(0, -105%, 0); opacity: 0; } }
-        @keyframes scrollUpLeft { 0% { transform: translate3d(0, 45vh, 0); opacity: 0; } 5% { opacity: 1; } 95% { opacity: 1; } 100% { transform: translate3d(0, -105%, 0); opacity: 0; } }
+        /* כותרת קבועה ובולטת למצטייני השבוע */
+        .fade-box-title {
+            width: 100%;
+            text-align: center;
+            font-family: 'Varela Round', sans-serif;
+            font-size: clamp(14px, 1.65vw, 26px);
+            font-weight: 800;
+            color: var(--accent-gold);
+            padding-bottom: 0.6vh;
+            margin-bottom: 0.4vh;
+            border-bottom: 2px solid rgba(112, 89, 62, 0.35);
+            flex-shrink: 0;
+            line-height: 1.2;
+        }
+
+        .fade-left-wrapper {
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .fade-left-content {
+            width: 100%;
+            text-align: center;
+            font-size: clamp(11px, 1.4vw, 22px);
+            font-weight: 600;
+            color: #7a004b;
+            opacity: 1;
+            transition: opacity 0.65s ease-in-out;
+            line-height: 1.3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3vh;
+        }
+
+        .fade-left-content.is-fading {
+            opacity: 0;
+        }
+
+        .fade-line-primary {
+            width: 100%;
+            line-height: 1.25;
+        }
+
+        .fade-line-secondary {
+            width: 100%;
+            line-height: 1.25;
+        }
+
+        @keyframes scrollUpRight { 0% { transform: translate3d(0, 28vh, 0); opacity: 0; } 2% { opacity: 1; } 98% { opacity: 1; } 100% { transform: translate3d(0, -100%, 0); opacity: 0; } }
 
         .center-column-container {
             display: flex;
@@ -257,10 +311,10 @@
         .center-column {
             display: flex; 
             flex-direction: column; 
-            justify-content: center; 
+            justify-content: flex-start; 
             align-items: center; 
             text-align: center;
-            background: transparent; 
+            background: rgba(255, 255, 255, 0.95); 
             border: var(--center-border);
             border-radius: 26px;
             flex: 1; 
@@ -285,27 +339,41 @@
 
         .center-column-content-wrapper {
             width: 100%;
-            flex: 1 1 auto;
+            flex-grow: 1;
             min-height: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            position: relative;
             overflow: hidden;
             padding: 0 5px;
         }
 
-        .center-column p {
-            font-family: 'Assistant', sans-serif;
-            margin: 0;
-            line-height: 1.22;
-            color: var(--text-dark);
-            font-weight: 500;
+        .scroll-center-content {
+            position: absolute;
             width: 100%;
-            white-space: pre-line;
-            overflow-wrap: anywhere;
+            text-align: center;
+            transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
+            perspective: 1000px;
+            will-change: transform;
+            animation: scrollUpCenter 26s linear infinite;
         }
-        #displayTitle { font-family: var(--center-title-font, 'Varela Round', sans-serif); }
 
+        @keyframes scrollUpCenter {
+            0% { transform: translate3d(0, 28vh, 0); opacity: 0; }
+            2% { opacity: 1; }
+            98% { opacity: 1; }
+            100% { transform: translate3d(0, -100%, 0); opacity: 0; }
+        }
+
+        .center-column p { 
+            font-family: 'Assistant', sans-serif; 
+            margin: 0; 
+            line-height: 1.35; 
+            color: var(--text-dark); 
+            font-weight: 500; 
+            width: 100%; 
+            white-space: pre-line;
+            word-wrap: break-word;
+        }
 
         .ticker-wrap { 
             width: calc(100% + 3vw); 
@@ -323,17 +391,8 @@
             position: relative; 
             flex-shrink: 0; 
         }
-        .ticker { display: inline-block; white-space: nowrap; position: absolute; left: 0; font-family: 'Varela Round', sans-serif; font-size: clamp(14px, 1.8vw, 28px); font-weight: 800; color:#ffff00; padding-right: 30px; animation: marqueeLeftToRight 30s linear infinite; transform: translate3d(-100%, 0, 0); backface-visibility: hidden; perspective: 1000px; will-change: transform; }
+        .ticker { display: inline-block; white-space: nowrap; position: absolute; left: 0; font-family: 'Varela Round', sans-serif; font-size: clamp(14px, 1.8vw, 28px); font-weight: 800; color:#000000; padding-right: 30px; animation: marqueeLeftToRight 30s linear infinite; transform: translate3d(-100%, 0, 0); backface-visibility: hidden; perspective: 1000px; will-change: transform; }
         @keyframes marqueeLeftToRight { 0% { transform: translate3d(-100%, 0, 0); } 100% { transform: translate3d(100dvw, 0, 0); } }
-
-        /* תיבות השילוט ללא מסגרות */
-        .hebrew-date-container,
-        .sub-box-scroll,
-        .sub-box-fixed,
-        .center-column {
-            border: none !important;
-        }
-        .sub-box-fixed { border-bottom: none !important; }
     </style>
 </head>
 <body>
@@ -366,7 +425,9 @@
             <div class="center-column" id="centerBox">
                 <h1 id="displayTitle">טוען כותרת...</h1>
                 <div class="center-column-content-wrapper" id="centerWrapper">
-                    <p id="displayMessage">מתחבר לשרת אור דוד</p>
+                    <div class="scroll-center-content" id="scrollCenterContent">
+                        <p id="displayMessage">מתחבר לשרת אור דוד</p>
+                    </div>
                 </div>
             </div>
             <!-- התיבה התחתונה המרכזית שמציגה את התורן בזמן אמת -->
@@ -385,8 +446,9 @@
             </div>
 
             <div class="sub-box-scroll">
-                <div style="position: relative; flex-grow: 1; overflow: hidden; height: 100%;">
-                    <div class="scroll-left-content" id="displayScrollLeft">טוען הודעות שמאל...</div>
+                <div class="fade-box-title" id="displayScrollLeftTitle">מצטייני השבוע</div>
+                <div class="fade-left-wrapper">
+                    <div class="fade-left-content" id="displayScrollLeft">טוען הודעות שמאל...</div>
                 </div>
             </div>
             <div class="sub-box-fixed" id="displayFixedLeft">טוען הודעה קבועה שמאל...</div>
@@ -404,7 +466,6 @@
 
 <script>
   const VIEW_PASSWORD = "5555";
-  var currentDutyStyle = {};
 
  // נתוני השעות והתורנים לפי ימי השבוע
   const yardDuties = {
@@ -484,19 +545,6 @@
               </div>
           `;
       }
-      applyDutyStyle();
-  }
-
-  function applyDutyStyle() {
-      const box = document.getElementById('displayFixedCenter');
-      if (!box) return;
-      const cfg = currentDutyStyle || {};
-      box.querySelectorAll('.single-duty-title, .single-duty-teacher, .single-duty-time, .no-duty-text').forEach(el => {
-          if (cfg.fontSize) el.style.fontSize = cfg.fontSize + 'px';
-          if (cfg.color) el.style.color = cfg.color;
-          if (cfg.fontFamily) el.style.fontFamily = cfg.fontFamily;
-          if (cfg.fontWeight) el.style.fontWeight = cfg.fontWeight;
-      });
   }
 
   async function forceLandscapeAndFullscreen() {
@@ -533,45 +581,44 @@
   function fitCenterContent() {
       const titleEl = document.getElementById('displayTitle');
       const msgEl = document.getElementById('displayMessage');
-      const wrapper = document.getElementById('centerWrapper');
       const centerBox = document.getElementById('centerBox');
-      if (!titleEl || !msgEl || !wrapper || !centerBox) return;
-      const titleSize = Number(titleEl.dataset.preferredSize || 34);
-      titleEl.style.fontSize = titleSize + 'px';
-      fitText(msgEl, wrapper, 8, Number(msgEl.dataset.preferredSize || 30));
-  }
 
-  function fitText(el, box, minPx, preferredPx) {
-      if (!el || !box) return;
-      const width = Math.max(0, box.clientWidth - 10);
-      const height = Math.max(0, box.clientHeight - 4);
-      if (!width || !height) return;
-      let low = minPx, high = Math.max(minPx, preferredPx), best = minPx;
-      function fits(size) {
-          el.style.fontSize = size + 'px';
-          return el.scrollWidth <= width + 1 && el.scrollHeight <= height + 1;
-      }
-      if (fits(high)) best = high;
-      else {
-          for (let i = 0; i < 22; i++) {
-              const mid = (low + high) / 2;
-              if (fits(mid)) { best = mid; low = mid; }
-              else high = mid;
+      if (!titleEl || !msgEl || !centerBox) return;
+
+      const titleText = titleEl.innerText || "";
+      const msgText = msgEl.innerText || "";
+
+      if (titleEl.style.fontSize === '') {
+          if (titleText.length > 40) {
+              titleEl.style.fontSize = '2.2vw';
+          } else if (titleText.length > 25) {
+              titleEl.style.fontSize = '2.8vw';
+          } else {
+              titleEl.style.fontSize = '3.5vw';
           }
       }
-      el.style.fontSize = best + 'px';
-  }
 
-  if ('ResizeObserver' in window) {
-      const centerObserver = new ResizeObserver(() => requestAnimationFrame(fitCenterContent));
-      ['centerBox', 'centerWrapper'].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) centerObserver.observe(el);
-      });
+      if (msgEl.style.fontSize === '') {
+          const totalChars = msgText.length;
+          let fontSizeVW = 2.3;
+
+          if (totalChars > 450) {
+              fontSizeVW = 1.1;
+          } else if (totalChars > 300) {
+              fontSizeVW = 1.35;
+          } else if (totalChars > 180) {
+              fontSizeVW = 1.6;
+          } else if (totalChars > 100) {
+              fontSizeVW = 1.9;
+          } else {
+              fontSizeVW = 2.3;
+          }
+
+          msgEl.style.fontSize = fontSizeVW + 'vw';
+      }
   }
 
   window.addEventListener('resize', fitCenterContent);
-  window.addEventListener('load', () => requestAnimationFrame(fitCenterContent));
 
   async function updateShabbatInfo() {
       try {
@@ -637,6 +684,64 @@
   updateShabbatInfo();
   setInterval(updateShabbatInfo, 12 * 60 * 60 * 1000);
 
+  // ניהול החלפת הודעות בפייד בריבוע השמאלי (כל שורה = תלמיד אחד; מפריד "|" שם את הכיתה מתחת לשם התלמיד)
+  let leftFadeItems = ["אין הודעות שמאל"];
+  let leftFadeIndex = 0;
+  let leftFadeTimer = null;
+  let leftFadeTimeout = null;
+  let currentLeftSecondarySize = null;
+
+  function renderLeftFadeItem(el, itemText) {
+      el.innerHTML = "";
+      const parts = itemText.split('|');
+      const studentName = (parts[0] || itemText).trim();
+      const className = parts.length > 1 ? parts.slice(1).join(' ').trim() : "";
+
+      const nameDiv = document.createElement('div');
+      nameDiv.className = 'fade-line-primary';
+      nameDiv.textContent = studentName;
+      el.appendChild(nameDiv);
+
+      if (className) {
+          const classDiv = document.createElement('div');
+          classDiv.className = 'fade-line-secondary';
+          classDiv.textContent = className;
+          if (currentLeftSecondarySize) {
+              classDiv.style.fontSize = currentLeftSecondarySize + 'vw';
+          }
+          el.appendChild(classDiv);
+      }
+  }
+
+  function setupLeftFade(rawText, intervalSeconds = 6, secondaryFontSize = null) {
+      if (leftFadeTimer) clearInterval(leftFadeTimer);
+      if (leftFadeTimeout) clearTimeout(leftFadeTimeout);
+
+      currentLeftSecondarySize = secondaryFontSize;
+      const el = document.getElementById('displayScrollLeft');
+      if (!el) return;
+
+      const text = (rawText && rawText.trim() !== "") ? rawText.trim() : "אין הודעות שמאל";
+      leftFadeItems = text.split('\n').map(l => l.trim()).filter(Boolean);
+      if (leftFadeItems.length === 0) leftFadeItems = [text];
+
+      leftFadeIndex = 0;
+      el.classList.remove('is-fading');
+      renderLeftFadeItem(el, leftFadeItems[0]);
+
+      if (leftFadeItems.length <= 1) return;
+
+      const ms = Math.max(2, Number(intervalSeconds) || 6) * 1000;
+      leftFadeTimer = setInterval(() => {
+          el.classList.add('is-fading');
+          leftFadeTimeout = setTimeout(() => {
+              leftFadeIndex = (leftFadeIndex + 1) % leftFadeItems.length;
+              renderLeftFadeItem(el, leftFadeItems[leftFadeIndex]);
+              el.classList.remove('is-fading');
+          }, 650);
+      }, ms);
+  }
+
   // Firebase
   const firebaseConfig = {
     apiKey: "AIzaSyCNh5bjmUt4aQ86gh9UvDidaTWLSulbIrs",
@@ -647,29 +752,6 @@
     messagingSenderId: "491182630675",
     appId: "1:491182630675:web:d2df61684dfa5eb824dce6"
   };
-
-  const STYLE_TARGETS = {
-      centerTitle: 'displayTitle', centerMessage: 'displayMessage',
-      scrollRight: 'displayScrollRight', scrollLeft: 'displayScrollLeft',
-      fixedRight: 'displayFixedRight', fixedLeft: 'displayFixedLeft',
-      fixedCenter: 'displayFixedCenter', ticker: 'displayTicker'
-  };
-  function applyDisplayStyles(styles) {
-      if (!styles) return;
-      currentDutyStyle = styles.fixedCenter || {};
-      Object.entries(STYLE_TARGETS).forEach(([key, id]) => {
-          const cfg = styles[key] || {};
-          const el = document.getElementById(id);
-          if (!el) return;
-          if (cfg.fontSize) { el.dataset.preferredSize = String(cfg.fontSize); el.style.fontSize = cfg.fontSize + 'px'; }
-          if (cfg.color) el.style.color = cfg.color;
-          if (cfg.fontFamily) el.style.fontFamily = cfg.fontFamily;
-          if (cfg.fontWeight) el.style.fontWeight = cfg.fontWeight;
-      });
-      applyDutyStyle();
-      requestAnimationFrame(fitCenterContent);
-  }
-
   firebase.initializeApp(firebaseConfig);
   firebase.database().ref('signage').on('value', (snapshot) => {
       const data = snapshot.val();
@@ -677,9 +759,21 @@
           document.getElementById('displayTitle').innerText = data.title || "אין כותרת זמינה";
           document.getElementById('displayMessage').innerText = data.message || "אין הודעה זמינה";
           document.getElementById('displayScrollRight').innerText = data.scrollRight || "אין הודעות ימין";
-          document.getElementById('displayScrollLeft').innerText = data.scrollLeft || "אין הודעות שמאל";
           document.getElementById('displayFixedRight').innerText = data.fixedRight || "לעילוי נשמת";
           document.getElementById('displayFixedLeft').innerText = data.fixedLeft || "הודעה קבועה";
+
+          const leftBoxTitleEl = document.getElementById('displayScrollLeftTitle');
+          if (leftBoxTitleEl) {
+              const titleText = (data.scrollLeftTitle !== undefined && data.scrollLeftTitle !== null)
+                  ? data.scrollLeftTitle.trim()
+                  : "מצטייני השבוע";
+              if (titleText === "") {
+                  leftBoxTitleEl.style.display = "none";
+              } else {
+                  leftBoxTitleEl.style.display = "block";
+                  leftBoxTitleEl.innerText = titleText;
+              }
+          }
           
           updateActiveYardDuty();
 
@@ -692,12 +786,59 @@
               document.getElementById('candlesDisplay').innerHTML = `זמן הדלקת נרות: <strong>${data.candles}</strong>`;
           }
 
+          const styles = data.styles || {};
+
+          function applyBoxStyle(textEl, animEl, cfg, defaultSpeed) {
+              if (!textEl) return;
+              if (cfg) {
+                  if (cfg.color) textEl.style.color = cfg.color;
+                  if (cfg.fontFamily) textEl.style.fontFamily = cfg.fontFamily;
+                  if (cfg.fontSize) textEl.style.fontSize = cfg.fontSize + 'vw';
+                  if (cfg.bold !== undefined) {
+                      textEl.style.fontWeight = cfg.bold ? '800' : '400';
+                  }
+                  if (cfg.italic !== undefined) {
+                      textEl.style.fontStyle = cfg.italic ? 'italic' : 'normal';
+                  }
+              }
+              if (animEl && ( (cfg && cfg.speed) || defaultSpeed )) {
+                  animEl.style.animationDuration = ((cfg && cfg.speed) ? cfg.speed : defaultSpeed) + 's';
+              }
+          }
+
+          const titleEl = document.getElementById('displayTitle');
+          const msgEl = document.getElementById('displayMessage');
+          const scrollCenterEl = document.getElementById('scrollCenterContent');
+          const scrollRightEl = document.getElementById('displayScrollRight');
+          const scrollLeftEl = document.getElementById('displayScrollLeft');
+          const fixedRightEl = document.getElementById('displayFixedRight');
+          const fixedLeftEl = document.getElementById('displayFixedLeft');
+          const tickerEl = document.getElementById('displayTicker');
+
+          [titleEl, msgEl, scrollCenterEl, scrollRightEl, scrollLeftEl, fixedRightEl, fixedLeftEl, tickerEl].forEach(el => {
+              if (!el) return;
+              el.style.color = '';
+              el.style.fontFamily = '';
+              el.style.fontSize = '';
+              el.style.fontWeight = '';
+              el.style.fontStyle = '';
+              el.style.animationDuration = '';
+          });
+
+          applyBoxStyle(titleEl, null, styles.title);
+          applyBoxStyle(msgEl, scrollCenterEl, styles.message, 26);
+          applyBoxStyle(scrollRightEl, scrollRightEl, styles.scrollRight, 28);
+          applyBoxStyle(fixedRightEl, null, styles.fixedRight);
+          applyBoxStyle(scrollLeftEl, null, styles.scrollLeft);
+          applyBoxStyle(fixedLeftEl, null, styles.fixedLeft);
+          applyBoxStyle(tickerEl, tickerEl, styles.ticker, 30);
+
+          const leftInterval = (styles.scrollLeft && styles.scrollLeft.speed) ? styles.scrollLeft.speed : 6;
+          const leftSecondarySize = (styles.scrollLeft && styles.scrollLeft.secondaryFontSize) ? styles.scrollLeft.secondaryFontSize : null;
+          setupLeftFade(data.scrollLeft, leftInterval, leftSecondarySize);
+
           setTimeout(fitCenterContent, 50);
       }
-  });
-
-  firebase.database().ref('signageStyles').on('value', snapshot => {
-      applyDisplayStyles(snapshot.val() || {});
   });
 </script>
 
